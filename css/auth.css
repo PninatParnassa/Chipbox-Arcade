@@ -1,0 +1,258 @@
+/*
+ * File: css/auth.css
+ * Layout and styling for the login (index.html) and registration (html/register.html) screens.
+ */
+
+.terminal-wrap {
+  max-width: 1040px;
+  margin: 0 auto;
+  min-height: 100vh;
+  padding: var(--space-5) var(--space-4);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.cabinet-shell {
+  background-color: var(--bg-plate);
+  border: var(--border-thick);
+  box-shadow: var(--shadow-block-lg);
+}
+
+.marquee-bar {
+  background-color: var(--btn-yellow);
+  border-bottom: var(--border-thick);
+  padding: 0.9rem 1.4rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.marquee-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.marquee-brand img {
+  width: 38px;
+  height: 38px;
+}
+
+.marquee-brand h1 {
+  font-size: 1.55rem;
+}
+
+.marquee-stamp {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  background-color: var(--ink-primary);
+  color: var(--ink-on-dark);
+  padding: 0.25rem 0.65rem;
+}
+
+.terminal-grid {
+  display: grid;
+  grid-template-columns: 0.92fr 1.28fr;
+}
+
+.diagnostic-side {
+  background-color: var(--bg-bezel);
+  color: var(--ink-on-dark);
+  padding: var(--space-5) var(--space-4);
+  border-right: var(--border-thick);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.diag-label {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  background-color: var(--btn-red);
+  color: var(--ink-on-dark);
+  padding: 0.18rem 0.5rem;
+  margin-bottom: var(--space-2);
+}
+
+.diagnostic-side h2 {
+  font-size: 1.7rem;
+  color: var(--btn-yellow);
+  margin-bottom: var(--space-2);
+}
+
+.diagnostic-side p {
+  font-size: 0.9rem;
+  color: #e0d2ed;
+}
+
+/* 3-strike lockout LED indicator */
+.strike-panel {
+  border: 2px solid #4d3b62;
+  background-color: #21182f;
+  padding: 0.85rem 1rem;
+}
+
+.strike-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: #e0d2ed;
+  margin-bottom: 0.6rem;
+}
+
+.led-row {
+  display: flex;
+  gap: 0.65rem;
+}
+
+.led-bulb {
+  width: 24px;
+  height: 14px;
+  border: 2px solid #695777;
+  background-color: #382c4b;
+  border-radius: 2px;
+}
+
+.led-bulb.tripped {
+  background-color: var(--btn-red);
+  border-color: #fff8fc;
+}
+
+.led-bulb.locked {
+  background-color: var(--btn-yellow);
+  border-color: #fff8fc;
+}
+
+.form-side {
+  padding: var(--space-5) var(--space-4);
+  background-color: var(--bg-plate);
+}
+
+.form-title {
+  font-size: 1.45rem;
+  margin-bottom: var(--space-3);
+}
+
+.input-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.9rem 1rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  margin-bottom: 0.95rem;
+}
+
+.field.span-2 {
+  grid-column: 1 / -1;
+}
+
+.field label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--ink-primary);
+}
+
+.field input,
+.field select {
+  width: 100%;
+  padding: 0.68rem 0.8rem;
+  font-family: var(--font-body);
+  font-size: 0.96rem;
+  font-weight: 500;
+  background-color: #ffffff;
+  color: var(--ink-primary);
+  border: var(--border-thin);
+  border-radius: var(--radius-sharp);
+  box-shadow: inset 2px 2px 0 rgba(48, 36, 61, 0.08);
+}
+
+.field input:focus,
+.field select:focus {
+  background-color: #fffbfe;
+  border-color: var(--btn-blue);
+}
+
+.field-hint {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-secondary);
+}
+
+.strength-track {
+  height: 8px;
+  border: 2px solid #30243d;
+  background-color: var(--bg-tray);
+  margin-top: 0.25rem;
+}
+
+.strength-fill {
+  height: 100%;
+  width: 0%;
+  transition: width var(--snap), background-color var(--snap);
+}
+
+.check-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  margin: 0.5rem 0 1.25rem;
+  font-size: 0.88rem;
+  color: var(--ink-secondary);
+  cursor: pointer;
+}
+
+.check-row input {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: var(--btn-red);
+  flex-shrink: 0;
+}
+
+.form-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  padding-top: var(--space-2);
+}
+
+.switch-prompt {
+  font-size: 0.88rem;
+  color: var(--ink-secondary);
+}
+
+.lockout-timer {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--btn-red);
+}
+
+@media (max-width: 840px) {
+  .terminal-grid {
+    grid-template-columns: 1fr;
+  }
+  .diagnostic-side {
+    border-right: none;
+    border-bottom: var(--border-thick);
+  }
+  .input-grid {
+    grid-template-columns: 1fr;
+  }
+}

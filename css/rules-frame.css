@@ -1,0 +1,107 @@
+/*
+ * File: css/rules-frame.css
+ * Stylesheet for the Operator Manual page loaded inside the Hub iframe.
+ */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "DM Sans", "Helvetica Neue", Helvetica, sans-serif;
+  background-color: #fff8fc;
+  color: #30243d;
+  padding: 0.9rem 1.15rem;
+  font-size: 0.88rem;
+  line-height: 1.48;
+}
+
+.manual-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding-bottom: 0.65rem;
+  margin-bottom: 0.75rem;
+  border-bottom: 2px solid #30243d;
+}
+
+.manual-tabs {
+  display: flex;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.tab-btn {
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.3rem 0.65rem;
+  border: 2px solid #30243d;
+  background-color: #e8ddfa;
+  color: #30243d;
+  box-shadow: 2px 2px 0 #30243d;
+  cursor: pointer;
+  transition: transform 80ms ease, box-shadow 80ms ease, background-color 80ms ease;
+}
+
+.tab-btn:hover {
+  background-color: #fce9f6;
+}
+
+.tab-btn.active {
+  background-color: #f4c4e1;
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 #30243d;
+}
+
+.status-pill {
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  background-color: #291f3d;
+  color: #ade9fa;
+  padding: 0.25rem 0.55rem;
+  border: 2px solid #30243d;
+}
+
+.section-panel {
+  border: 2px solid #30243d;
+  background-color: #f7eaf5;
+  padding: 0.85rem 1rem;
+  box-shadow: 3px 3px 0 #30243d;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.45rem;
+}
+
+.code-tag {
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: 0.7rem;
+  font-weight: 700;
+  background-color: #30243d;
+  color: #f4c4e1;
+  padding: 0.12rem 0.45rem;
+}
+
+.section-panel h3 {
+  font-family: "Archivo Black", Impact, sans-serif;
+  font-size: 1rem;
+  text-transform: uppercase;
+}
+
+.rules-list {
+  padding-left: 1.2rem;
+  color: #5b486c;
+}
+
+.rules-list li {
+  margin-bottom: 0.25rem;
+}

@@ -1,0 +1,570 @@
+/*
+ * File: css/hub.css
+ * Styling for the main Arcade Hub (html/hub.html): player banner,
+ * hoverable stickers, Snake cabinet + Letter Press cartridge, prototype rack,
+ * high-score tables, and operator manual iframe.
+ */
+
+/* Clean 2-column player summary strip (no Insert Coin clutter) */
+.player-console {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: var(--space-4);
+  align-items: center;
+  padding: var(--space-4);
+  background-color: var(--bg-plate);
+  border: var(--border-thick);
+  box-shadow: var(--shadow-block);
+  margin-bottom: var(--space-5);
+}
+
+.p1-id {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.p1-badge {
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+  border: var(--border-thick);
+  box-shadow: 3px 3px 0 #30243d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  color: var(--ink-on-dark);
+}
+
+.p1-kicker {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  background-color: var(--btn-yellow);
+  border: 2px solid #30243d;
+  padding: 0.08rem 0.4rem;
+  margin-bottom: 0.25rem;
+}
+
+.p1-id h1 {
+  font-size: 1.6rem;
+}
+
+.p1-meta {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--ink-secondary);
+}
+
+.stat-bank {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border: var(--border-thin);
+  background-color: var(--bg-bezel);
+  color: var(--ink-on-dark);
+}
+
+.stat-cell {
+  padding: 0.55rem 0.7rem;
+  border-right: 2px solid #5a456d;
+  text-align: center;
+}
+
+.stat-cell:last-child {
+  border-right: none;
+}
+
+.stat-cell span {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: #aa9ab9;
+  text-transform: uppercase;
+}
+
+.stat-cell strong {
+  font-family: var(--font-mono);
+  font-size: 1.2rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--btn-yellow);
+}
+
+/* Collectible stickers strip with hover tooltips */
+.sticker-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: -1.1rem;
+  margin-bottom: var(--space-5);
+  padding: 0.65rem 1rem;
+  background-color: var(--bg-tray);
+  border: var(--border-thin);
+}
+
+.sticker-label {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-right: 0.35rem;
+}
+
+.sticker-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.sticker-chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 0.22rem 0.6rem;
+  background-color: var(--btn-yellow);
+  color: var(--ink-primary);
+  border: 2px solid #30243d;
+  box-shadow: 2px 2px 0 #30243d;
+  cursor: help;
+  transition: transform var(--snap), box-shadow var(--snap);
+}
+
+.sticker-chip:hover,
+.sticker-chip:focus-visible {
+  transform: translateY(-1px);
+  box-shadow: 3px 3px 0 #30243d;
+  z-index: 40;
+}
+
+.sticker-chip.locked {
+  background-color: var(--bg-plate);
+  color: var(--ink-secondary);
+  border-style: dashed;
+  box-shadow: none;
+}
+
+.sticker-chip.locked:hover,
+.sticker-chip.locked:focus-visible {
+  background-color: #fdeef8;
+  color: var(--ink-primary);
+  border-style: solid;
+  box-shadow: 2px 2px 0 #30243d;
+}
+
+.sticker-tooltip {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 9px);
+  width: 225px;
+  padding: 0.55rem 0.7rem;
+  background-color: var(--bg-bezel);
+  color: var(--ink-on-dark);
+  border: 2px solid #30243d;
+  box-shadow: 3px 3px 0 #30243d;
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 500;
+  line-height: 1.38;
+  text-align: left;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(4px);
+  transition: opacity var(--snap), transform var(--snap), visibility var(--snap);
+  z-index: 50;
+}
+
+.sticker-tooltip::after {
+  content: "";
+  position: absolute;
+  left: 16px;
+  top: 100%;
+  border-width: 6px;
+  border-style: solid;
+  border-color: #30243d transparent transparent transparent;
+}
+
+.sticker-tooltip-status {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--btn-yellow);
+  margin-bottom: 0.2rem;
+}
+
+.sticker-chip.unlocked .sticker-tooltip-status {
+  color: #ade9fa;
+}
+
+.sticker-chip:hover .sticker-tooltip,
+.sticker-chip:focus-visible .sticker-tooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* Section headers and playable games floor */
+.zone-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+
+.zone-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.zone-title h2 {
+  font-size: 1.45rem;
+}
+
+.zone-pill {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  background-color: var(--ink-primary);
+  color: var(--ink-on-dark);
+  padding: 0.2rem 0.5rem;
+}
+
+.arcade-floor {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+  align-items: stretch;
+}
+
+.featured-cabinet {
+  background-color: var(--bg-plate);
+  border: var(--border-thick);
+  box-shadow: var(--shadow-block-lg);
+  display: flex;
+  flex-direction: column;
+}
+
+.cabinet-marquee {
+  background-color: var(--btn-red);
+  color: var(--ink-on-dark);
+  border-bottom: var(--border-thick);
+  padding: 0.65rem 1.15rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.cabinet-marquee .marquee-tag {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  background-color: var(--btn-yellow);
+  color: var(--ink-primary);
+  border: 2px solid #30243d;
+  padding: 0.15rem 0.5rem;
+}
+
+.cabinet-bezel {
+  margin: var(--space-3) var(--space-3) 0;
+  padding: 10px;
+  background-color: var(--bg-bezel);
+  border: var(--border-thick);
+  position: relative;
+}
+
+.bezel-screen {
+  position: relative;
+  overflow: hidden;
+  border: 2px solid #4c3a60;
+}
+
+.bezel-screen img {
+  display: block;
+  width: 100%;
+  height: 225px;
+  object-fit: cover;
+}
+
+.bezel-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(48, 36, 61, 0.18) 0px,
+    rgba(48, 36, 61, 0.18) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+  pointer-events: none;
+}
+
+.cabinet-deck {
+  padding: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.cabinet-deck h3 {
+  font-size: 1.75rem;
+  margin-bottom: 0.35rem;
+}
+
+.cabinet-deck p {
+  font-size: 0.92rem;
+  color: var(--ink-secondary);
+  margin-bottom: var(--space-3);
+  flex: 1;
+}
+
+.cabinet-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: var(--border-thin);
+}
+
+.game-cartridge {
+  background-color: var(--bg-tray);
+  border: var(--border-thick);
+  border-radius: 10px 10px 4px 4px;
+  box-shadow: var(--shadow-block-lg);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.cart-grip {
+  height: 28px;
+  background-color: #d5c7e8;
+  border-bottom: var(--border-thick);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    #30243d 0px,
+    #30243d 2px,
+    transparent 2px,
+    transparent 6px
+  );
+  background-size: 65% 18px;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 0.75rem;
+}
+
+.cart-screw {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid #30243d;
+  background-color: var(--bg-plate);
+}
+
+.cart-sticker {
+  margin: var(--space-3);
+  background-color: var(--btn-yellow);
+  border: var(--border-thick);
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.cart-sticker-top {
+  background-color: var(--ink-primary);
+  color: var(--btn-yellow);
+  padding: 0.4rem 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  display: flex;
+  justify-content: space-between;
+}
+
+.cart-art img {
+  display: block;
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-bottom: var(--border-thick);
+}
+
+.cart-info {
+  padding: 0.9rem;
+  background-color: var(--bg-plate);
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.cart-info h3 {
+  font-size: 1.45rem;
+  margin-bottom: 0.3rem;
+}
+
+.cart-info p {
+  font-size: 0.88rem;
+  color: var(--ink-secondary);
+  margin-bottom: var(--space-3);
+  flex: 1;
+}
+
+.best-stamp {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+/* Prototype cartridge rack (4 In-Development games) */
+.rack-section {
+  margin-bottom: var(--space-5);
+}
+
+.cartridge-rack {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.85rem;
+}
+
+.proto-spine {
+  display: flex;
+  align-items: stretch;
+  background-color: var(--bg-plate);
+  border: var(--border-thick);
+  box-shadow: 3px 3px 0 #30243d;
+  cursor: pointer;
+  text-align: left;
+  width: 100%;
+  transition: transform var(--snap), box-shadow var(--snap);
+}
+
+.proto-spine:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 #30243d;
+}
+
+.spine-tab {
+  width: 58px;
+  flex-shrink: 0;
+  border-right: var(--border-thick);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink-on-dark);
+}
+
+.spine-tab.t-red    { background-color: var(--btn-red); }
+.spine-tab.t-blue   { background-color: var(--btn-blue); }
+.spine-tab.t-green  { background-color: var(--btn-green); }
+.spine-tab.t-orange { background-color: var(--btn-orange); }
+
+.spine-body {
+  padding: 0.75rem 0.95rem;
+  flex: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.spine-body h3 {
+  font-size: 1rem;
+  margin-bottom: 0.15rem;
+}
+
+.spine-body p {
+  font-size: 0.82rem;
+  color: var(--ink-secondary);
+}
+
+.dev-badge {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  background-color: var(--bg-tray);
+  color: var(--ink-primary);
+  border: 2px solid #30243d;
+  padding: 0.2rem 0.45rem;
+  white-space: nowrap;
+}
+
+/* High scores & recent runs split */
+.records-split {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+}
+
+.toggle-bank {
+  display: inline-flex;
+  border: var(--border-thin);
+  background-color: var(--bg-tray);
+  box-shadow: 2px 2px 0 #30243d;
+}
+
+.toggle-switch {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 0.35rem 0.75rem;
+  border: none;
+  background-color: transparent;
+  color: var(--ink-secondary);
+  cursor: pointer;
+  transition: background-color var(--snap), color var(--snap);
+}
+
+.toggle-switch + .toggle-switch {
+  border-left: var(--border-thin);
+}
+
+.toggle-switch.active {
+  background-color: var(--btn-yellow);
+  color: var(--ink-primary);
+}
+
+.manual-frame {
+  width: 100%;
+  height: 255px;
+  border: var(--border-thick);
+  box-shadow: var(--shadow-block);
+  background-color: var(--bg-plate);
+  display: block;
+}
+
+@media (max-width: 980px) {
+  .player-console,
+  .arcade-floor,
+  .records-split,
+  .cartridge-rack {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .stat-bank {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

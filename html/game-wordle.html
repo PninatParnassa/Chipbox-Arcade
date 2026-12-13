@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<!--
+  File: html/game-wordle.html
+  Game 2: Letter Press (Wordle-style 5-letter deduction puzzle) with dynamic DOM board and keyboard.
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LETTER PRESS — CHIPBOX</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/common.css">
+  <link rel="stylesheet" href="../css/game-wordle.css">
+</head>
+<body data-page="game-wordle" data-root="..">
+  <header class="console-deck">
+    <div class="deck-inner">
+      <a href="hub.html" class="brand-lockup">
+        <img src="../img/chipbox-logo.svg" alt="CHIPBOX logo">
+        <span class="brand-name">CHIPBOX</span>
+        <span class="brand-model">CART-02</span>
+      </a>
+      <div class="deck-controls">
+        <a href="hub.html" class="push-btn btn-sm">&larr; DECK</a>
+        <span id="sessionChip" class="lcd-chip live">TIME --:--</span>
+        <span id="navUsername" class="lcd-chip player-tag">P1: @---</span>
+        <button type="button" id="logoutBtn" class="push-btn btn-sm">OUT</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="arcade-shell">
+    <div class="wordle-rig">
+      <aside class="decoder-deck">
+        <div class="decoder-marquee">
+          <h1>LETTER PRESS</h1>
+          <span class="mono" style="font-size:0.74rem;font-weight:700;">02</span>
+        </div>
+
+        <div class="decoder-body">
+          <p>
+            Crack the hidden 5-letter word in 6 tries. Type with your keyboard or tap the keys below,
+            then press <strong>Enter</strong>.
+          </p>
+
+          <div class="meta-lcd-pair">
+            <div class="meta-lcd">
+              <span>P1 BEST</span>
+              <strong id="wordleBest">0</strong>
+            </div>
+            <div class="meta-lcd">
+              <span>TIMER</span>
+              <strong id="wordTimer">0s</strong>
+            </div>
+          </div>
+
+          <div class="deck-action">
+            <button type="button" id="newGameBtn" class="push-btn btn-blue btn-sm">NEW WORD</button>
+          </div>
+
+          <ul class="tile-legend">
+            <li><span class="legend-chip exact">A</span> Right letter, right spot</li>
+            <li><span class="legend-chip present">B</span> Right letter, wrong spot</li>
+            <li><span class="legend-chip absent">C</span> Letter not in word</li>
+          </ul>
+        </div>
+      </aside>
+
+      <section class="board-housing" aria-label="Letter Press board">
+        <div class="board-top-bar">
+          <span>5-LETTER WORD PUZZLE</span>
+          <strong id="turnReadout">ROW 01 / 06</strong>
+        </div>
+
+        <div class="gauge-track" aria-label="Row progress">
+          <div id="gaugeFill" class="gauge-fill"></div>
+        </div>
+
+        <div id="wordStatus" class="banner" role="status"></div>
+
+        <div id="wordGrid" class="word-grid" aria-label="Letter tiles"></div>
+
+        <div id="keyboardDeck" class="keyboard-deck" aria-label="On-screen keyboard"></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="../js/storage.js"></script>
+  <script src="../js/game-wordle.js"></script>
+</body>
+</html>

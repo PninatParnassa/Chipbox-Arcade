@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<!--
+  File: html/game-snake.html
+  Game 1: Pure DOM Snake cabinet with 3 speed difficulty switches and 4-way D-Pad.
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SNAKE — CHIPBOX</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/common.css">
+  <link rel="stylesheet" href="../css/game-snake.css">
+</head>
+<body data-page="game-snake" data-root="..">
+  <header class="console-deck">
+    <div class="deck-inner">
+      <a href="hub.html" class="brand-lockup">
+        <img src="../img/chipbox-logo.svg" alt="CHIPBOX logo">
+        <span class="brand-name">CHIPBOX</span>
+        <span class="brand-model">CAB-01</span>
+      </a>
+      <div class="deck-controls">
+        <a href="hub.html" class="push-btn btn-sm">&larr; DECK</a>
+        <span id="sessionChip" class="lcd-chip live">TIME --:--</span>
+        <span id="navUsername" class="lcd-chip player-tag">P1: @---</span>
+        <button type="button" id="logoutBtn" class="push-btn btn-sm">OUT</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="arcade-shell">
+    <div class="snake-rig">
+      <aside class="control-panel">
+        <div class="panel-marquee">
+          <h1>SNAKE</h1>
+          <span class="mono" style="font-size:0.74rem;font-weight:700;">01</span>
+        </div>
+
+        <div class="panel-body">
+          <p>
+            Steer with <strong>Arrow Keys</strong>, <strong>WASD</strong>, or the yellow D-Pad.
+            Eat red apples to grow without hitting the walls or your own tail. Press <strong>P</strong> to pause.
+          </p>
+
+          <div class="best-lcd">
+            <span>P1 HIGH SCORE</span>
+            <strong id="sidebarBest">0</strong>
+          </div>
+
+          <span class="switch-label">DIFFICULTY (SPEED)</span>
+          <div class="diff-stack" role="group" aria-label="Difficulty levels">
+            <button type="button" class="diff-switch" data-diff="slow">
+              <strong>01 SLOW</strong>
+              <small>Relaxed speed &bull; 10 pts / apple</small>
+            </button>
+            <button type="button" class="diff-switch active" data-diff="normal">
+              <strong>02 NORMAL</strong>
+              <small>Classic speed &bull; 15 pts / apple</small>
+            </button>
+            <button type="button" class="diff-switch" data-diff="fast">
+              <strong>03 FAST</strong>
+              <small>High speed &bull; 20 pts / apple</small>
+            </button>
+          </div>
+
+          <div class="panel-actions">
+            <button type="button" id="pauseBtn" class="push-btn btn-yellow btn-sm" disabled>PAUSE</button>
+            <a href="game-wordle.html" class="push-btn btn-blue btn-sm">WORDS &rarr;</a>
+          </div>
+        </div>
+      </aside>
+
+      <section class="monitor-housing" aria-label="Snake cabinet monitor">
+        <div class="hud-strip" aria-live="polite">
+          <div class="hud-box">
+            <span>P1 SCORE</span>
+            <strong id="hudScore">0</strong>
+          </div>
+          <div class="hud-box">
+            <span>LENGTH</span>
+            <strong id="hudLength">3</strong>
+          </div>
+          <div class="hud-box">
+            <span>APPLES</span>
+            <strong id="hudApples">0</strong>
+          </div>
+          <div class="hud-box">
+            <span>TIME</span>
+            <strong id="hudTime">0s</strong>
+          </div>
+        </div>
+
+        <div class="snake-stage-wrap">
+          <div id="snakeBoard" class="snake-board" aria-label="Snake 18 by 18 playfield">
+            <div id="arenaOverlay" class="arena-overlay">
+              <h2 id="overlayTitle">READY PLAYER 1</h2>
+              <p id="overlayMessage">
+                PICK A SPEED LEVEL ON THE LEFT, THEN HIT PRESS START. SCORE 200+ FOR THE SNAKE CHARMER STICKER.
+              </p>
+              <button type="button" id="overlayActionBtn" class="push-btn btn-red">PRESS START</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="dpad-wrap" aria-label="On-screen directional pad">
+          <button type="button" id="padUp" class="push-btn btn-yellow btn-sm dpad-up">&uarr;</button>
+          <button type="button" id="padLeft" class="push-btn btn-yellow btn-sm dpad-left">&larr;</button>
+          <button type="button" id="padDown" class="push-btn btn-yellow btn-sm dpad-down">&darr;</button>
+          <button type="button" id="padRight" class="push-btn btn-yellow btn-sm dpad-right">&rarr;</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="../js/storage.js"></script>
+  <script src="../js/game-snake.js"></script>
+</body>
+</html>

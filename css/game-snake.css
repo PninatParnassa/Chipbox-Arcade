@@ -1,0 +1,293 @@
+/*
+ * File: css/game-snake.css
+ * Styling for Game 1 (Snake): side speed selector, 18x18 pure-DOM board,
+ * snake segments, red apple, and 4-way D-Pad.
+ */
+
+.snake-rig {
+  display: grid;
+  grid-template-columns: 310px 1fr;
+  gap: var(--space-4);
+  align-items: start;
+}
+
+.control-panel {
+  background-color: var(--bg-plate);
+  border: var(--border-thick);
+  box-shadow: var(--shadow-block);
+  overflow: hidden;
+}
+
+.panel-marquee {
+  background-color: var(--btn-red);
+  color: var(--ink-on-dark);
+  border-bottom: var(--border-thick);
+  padding: 0.7rem 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.panel-marquee h1 {
+  font-size: 1.25rem;
+}
+
+.panel-body {
+  padding: 1.1rem;
+}
+
+.panel-body p {
+  font-size: 0.88rem;
+  color: var(--ink-secondary);
+  margin-bottom: var(--space-3);
+}
+
+.best-lcd {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.55rem 0.75rem;
+  background-color: var(--bg-bezel);
+  color: var(--btn-yellow);
+  border: var(--border-thin);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  margin-bottom: var(--space-3);
+}
+
+.best-lcd strong {
+  font-size: 1.15rem;
+}
+
+.switch-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 0.45rem;
+}
+
+.diff-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: var(--space-4);
+}
+
+.diff-switch {
+  text-align: left;
+  padding: 0.65rem 0.8rem;
+  border: var(--border-thin);
+  border-radius: var(--radius-sharp);
+  background-color: var(--bg-tray);
+  color: var(--ink-primary);
+  box-shadow: 0 3px 0 #30243d;
+  cursor: pointer;
+  transition: transform var(--snap), box-shadow var(--snap), background-color var(--snap);
+}
+
+.diff-switch:hover {
+  background-color: var(--bg-plate);
+}
+
+.diff-switch.active {
+  background-color: var(--btn-yellow);
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #30243d;
+}
+
+.diff-switch strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.86rem;
+}
+
+.diff-switch small {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-secondary);
+}
+
+.panel-actions {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.panel-actions .push-btn {
+  flex: 1;
+}
+
+/* Monitor housing */
+.monitor-housing {
+  background-color: var(--bg-bezel);
+  border: var(--border-thick);
+  box-shadow: var(--shadow-block-lg);
+  padding: 12px;
+}
+
+.hud-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.hud-box {
+  background-color: #21182f;
+  border: 2px solid #4c3a60;
+  padding: 0.45rem 0.7rem;
+}
+
+.hud-box span {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: #aa9ab9;
+  text-transform: uppercase;
+}
+
+.hud-box strong {
+  font-family: var(--font-mono);
+  font-size: 1.25rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--btn-yellow);
+}
+
+/* 18x18 DOM playfield */
+.snake-stage-wrap {
+  display: flex;
+  justify-content: center;
+  background-color: #21182f;
+  border: 2px solid #4c3a60;
+  padding: 10px;
+}
+
+.snake-board {
+  position: relative;
+  width: 100%;
+  max-width: 468px;
+  aspect-ratio: 1 / 1;
+  background-color: #251e36;
+  background-image:
+    linear-gradient(to right, rgba(255, 248, 252, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 248, 252, 0.06) 1px, transparent 1px);
+  background-size: calc(100% / 18) calc(100% / 18);
+  border: 2px solid #5b486c;
+  overflow: hidden;
+  user-select: none;
+}
+
+.snake-board.crash-flash {
+  animation: crashJolt 260ms steps(2, end);
+}
+
+.snake-seg {
+  position: absolute;
+  width: calc(100% / 18);
+  height: calc(100% / 18);
+  background-color: #398faf;
+  border: 2px solid #251e36;
+  transition: left 60ms linear, top 60ms linear;
+}
+
+.snake-seg.alt {
+  background-color: #206b85;
+}
+
+.snake-seg.head {
+  background-color: #75cceb;
+  border-color: #fff8fc;
+  z-index: 4;
+}
+
+.snake-seg.head::before,
+.snake-seg.head::after {
+  content: "";
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background-color: #251e36;
+}
+
+.snake-seg.head.dir-right::before { top: 4px; right: 3px; }
+.snake-seg.head.dir-right::after  { bottom: 4px; right: 3px; }
+.snake-seg.head.dir-left::before  { top: 4px; left: 3px; }
+.snake-seg.head.dir-left::after   { bottom: 4px; left: 3px; }
+.snake-seg.head.dir-up::before    { top: 3px; left: 4px; }
+.snake-seg.head.dir-up::after     { top: 3px; right: 4px; }
+.snake-seg.head.dir-down::before  { bottom: 3px; left: 4px; }
+.snake-seg.head.dir-down::after   { bottom: 3px; right: 4px; }
+
+.snake-apple {
+  position: absolute;
+  width: calc(100% / 18);
+  height: calc(100% / 18);
+  background-color: var(--btn-red);
+  border: 2px solid #fff8fc;
+  animation: applePulse 520ms steps(2, end) infinite;
+  z-index: 3;
+}
+
+.arena-overlay {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(37, 30, 54, 0.91);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: var(--space-4);
+  z-index: 20;
+}
+
+.arena-overlay.hidden {
+  display: none;
+}
+
+.arena-overlay h2 {
+  color: var(--btn-yellow);
+  font-size: 1.85rem;
+  margin-bottom: var(--space-2);
+}
+
+.arena-overlay p {
+  color: #e8ddfa;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  max-width: 38ch;
+  margin-bottom: var(--space-4);
+}
+
+/* 4-way on-screen D-Pad */
+.dpad-wrap {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  max-width: 290px;
+  margin: 12px auto 2px;
+}
+
+.dpad-up    { grid-column: 2; }
+.dpad-left  { grid-column: 1; grid-row: 2; }
+.dpad-down  { grid-column: 2; grid-row: 2; }
+.dpad-right { grid-column: 3; grid-row: 2; }
+
+@keyframes applePulse {
+  0% { transform: scale(0.84); }
+  100% { transform: scale(1); }
+}
+
+@keyframes crashJolt {
+  0% { border-color: var(--btn-red); background-color: #432238; }
+  100% { border-color: #5b486c; background-color: #251e36; }
+}
+
+@media (max-width: 900px) {
+  .snake-rig {
+    grid-template-columns: 1fr;
+  }
+}

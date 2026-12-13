@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<!--
+  File: html/rules-frame.html
+  Interactive Operator Manual loaded inside the Hub iframe using external CSS and JS.
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CHIPBOX Operator Manual</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/rules-frame.css">
+</head>
+<body data-page="rules-frame" data-root="..">
+  <div class="manual-toolbar">
+    <div id="manualTabs" class="manual-tabs" role="tablist" aria-label="Manual sections"></div>
+    <span id="iframePlayerStatus" class="status-pill">LOADING...</span>
+  </div>
+  <section id="manualContent" class="section-panel" aria-live="polite"></section>
+
+  <script src="../js/storage.js"></script>
+  <script src="../js/rules-frame.js"></script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<!--
+  File: html/register.html
+  New player registration form with personal details, password strength meter, and duplicate checks.
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEW CHALLENGER — CHIPBOX</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/common.css">
+  <link rel="stylesheet" href="../css/auth.css">
+</head>
+<body data-page="register" data-root="..">
+  <main class="terminal-wrap">
+    <section class="cabinet-shell" aria-labelledby="regTitle">
+      <header class="marquee-bar">
+        <div class="marquee-brand">
+          <img src="../img/chipbox-logo.svg" alt="CHIPBOX console logo">
+          <h1>CHIPBOX</h1>
+        </div>
+        <span class="marquee-stamp">NEW CHALLENGER SETUP</span>
+      </header>
+
+      <div class="terminal-grid">
+        <aside class="diagnostic-side">
+          <div>
+            <span class="diag-label">PROFILE SLOT</span>
+            <h2>CLAIM YOUR HIGH-SCORE INITIALS.</h2>
+            <p>
+              Create a player card to save your best scores, unlock cabinet stickers,
+              and compete on the high-score board.
+            </p>
+          </div>
+
+          <div class="strike-panel">
+            <div class="strike-head">
+              <span>ACCOUNT RULES</span>
+              <span>P1</span>
+            </div>
+            <p style="font-family:var(--font-mono);font-size:0.76rem;color:#e0d2ed;">
+              Handle: 3–16 letters, numbers, or _<br>
+              Passcode: 6+ chars with letters &amp; digits
+            </p>
+          </div>
+        </aside>
+
+        <section class="form-side">
+          <h2 id="regTitle" class="form-title">CREATE P1 PROFILE</h2>
+
+          <div id="registerBanner" class="banner" role="alert"></div>
+
+          <form id="registerForm" novalidate>
+            <div class="input-grid">
+              <div class="field">
+                <label for="regFullName">Full Name</label>
+                <input type="text" id="regFullName" placeholder="Jordan Rivera" required>
+              </div>
+
+              <div class="field">
+                <label for="regUsername">Player Handle</label>
+                <input type="text" id="regUsername" placeholder="jordan_p1" required>
+              </div>
+
+              <div class="field">
+                <label for="regEmail">Email</label>
+                <input type="email" id="regEmail" placeholder="jordan@example.com" required>
+              </div>
+
+              <div class="field">
+                <label for="regBirthDate">Birth Date</label>
+                <input type="date" id="regBirthDate" required>
+              </div>
+
+              <div class="field">
+                <label for="regPassword">Passcode</label>
+                <input type="password" id="regPassword" placeholder="Letters + numbers" required>
+                <div class="strength-track">
+                  <div id="strengthFill" class="strength-fill"></div>
+                </div>
+                <span id="strengthLabel" class="field-hint">6+ chars with letters and numbers</span>
+              </div>
+
+              <div class="field">
+                <label for="regConfirmPassword">Confirm Passcode</label>
+                <input type="password" id="regConfirmPassword" placeholder="Repeat passcode" required>
+              </div>
+            </div>
+
+            <div class="form-foot">
+              <button type="submit" class="push-btn btn-yellow">REGISTER PLAYER</button>
+              <span class="switch-prompt">
+                Already have a card? <a href="../index.html">Back to Check-In</a>
+              </span>
+            </div>
+          </form>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <script src="../js/storage.js"></script>
+  <script src="../js/auth.js"></script>
+</body>
+</html>

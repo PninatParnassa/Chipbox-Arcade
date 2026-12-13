@@ -1,0 +1,317 @@
+/*
+ * File: css/game-wordle.css
+ * Styling for Game 2 (Letter Press): 5x6 tile matrix, turn progress bar,
+ * legend, and interactive QWERTY keyboard.
+ */
+
+.wordle-rig {
+  display: grid;
+  grid-template-columns: 315px 1fr;
+  gap: var(--space-4);
+  align-items: start;
+}
+
+.decoder-deck {
+  background-color: var(--bg-plate);
+  border: var(--border-thick);
+  box-shadow: var(--shadow-block);
+  overflow: hidden;
+}
+
+.decoder-marquee {
+  background-color: var(--btn-yellow);
+  border-bottom: var(--border-thick);
+  padding: 0.7rem 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.decoder-marquee h1 {
+  font-size: 1.25rem;
+}
+
+.decoder-body {
+  padding: 1.1rem;
+}
+
+.decoder-body p {
+  font-size: 0.88rem;
+  color: var(--ink-secondary);
+  margin-bottom: var(--space-3);
+}
+
+.meta-lcd-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: var(--space-3);
+}
+
+.meta-lcd {
+  background-color: var(--bg-bezel);
+  border: var(--border-thin);
+  padding: 0.45rem 0.65rem;
+  font-family: var(--font-mono);
+}
+
+.meta-lcd span {
+  display: block;
+  font-size: 0.65rem;
+  color: #aa9ab9;
+  text-transform: uppercase;
+}
+
+.meta-lcd strong {
+  font-size: 1.15rem;
+  color: var(--btn-yellow);
+  font-variant-numeric: tabular-nums;
+}
+
+.deck-action {
+  margin-bottom: var(--space-3);
+}
+
+.deck-action .push-btn {
+  width: 100%;
+}
+
+.tile-legend {
+  border-top: var(--border-thin);
+  padding-top: 0.75rem;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  color: var(--ink-secondary);
+}
+
+.tile-legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.legend-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border: 2px solid #30243d;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  flex-shrink: 0;
+}
+
+.legend-chip.exact   { background-color: var(--btn-green); color: #fff8fc; }
+.legend-chip.present { background-color: var(--btn-yellow); color: #30243d; }
+.legend-chip.absent  { background-color: #5b486c; color: #fff8fc; }
+
+/* Board container */
+.board-housing {
+  background-color: var(--bg-plate);
+  border: var(--border-thick);
+  box-shadow: var(--shadow-block-lg);
+  padding: var(--space-4);
+}
+
+.board-top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  background-color: var(--bg-bezel);
+  color: var(--ink-on-dark);
+  border: var(--border-thick);
+  padding: 0.65rem 1rem;
+  margin-bottom: var(--space-3);
+  font-family: var(--font-mono);
+}
+
+.board-top-bar span {
+  font-size: 0.76rem;
+  color: var(--btn-yellow);
+  font-weight: 700;
+}
+
+.gauge-track {
+  height: 10px;
+  border: var(--border-thin);
+  background-color: var(--bg-tray);
+  margin-bottom: var(--space-3);
+}
+
+.gauge-fill {
+  height: 100%;
+  width: 0%;
+  background-color: var(--btn-green);
+  transition: width var(--snap);
+}
+
+/* 5x6 tile grid */
+.word-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 340px;
+  margin: 0 auto var(--space-4);
+}
+
+.word-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+
+.word-row.shake-row {
+  animation: rowShake 240ms steps(4, end);
+}
+
+.letter-tile {
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  text-transform: uppercase;
+  background-color: var(--bg-tray);
+  color: var(--ink-primary);
+  border: var(--border-thick);
+  border-radius: var(--radius-sharp);
+  user-select: none;
+  transition: background-color var(--snap), color var(--snap), transform var(--snap);
+}
+
+.letter-tile.active-tile {
+  background-color: #fce9f6;
+  box-shadow: 3px 3px 0 #30243d;
+}
+
+.letter-tile.filled {
+  background-color: #ffffff;
+  box-shadow: 3px 3px 0 #30243d;
+  animation: tilePop 90ms ease-out;
+}
+
+.letter-tile.state-exact {
+  background-color: var(--btn-green);
+  color: #fff8fc;
+  box-shadow: 2px 2px 0 #30243d;
+}
+
+.letter-tile.state-present {
+  background-color: var(--btn-yellow);
+  color: #30243d;
+  box-shadow: 2px 2px 0 #30243d;
+}
+
+.letter-tile.state-absent {
+  background-color: #5b486c;
+  color: #fff8fc;
+  box-shadow: none;
+}
+
+/* On-screen QWERTY keyboard */
+.keyboard-deck {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding-top: var(--space-3);
+  border-top: var(--border-thin);
+}
+
+.key-row {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+
+.keycap {
+  min-width: 38px;
+  height: 44px;
+  padding: 0 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  background-color: var(--bg-plate);
+  color: var(--ink-primary);
+  border: var(--border-thin);
+  border-radius: 5px;
+  box-shadow: 0 3px 0 #30243d;
+  cursor: pointer;
+  transition: transform var(--snap), box-shadow var(--snap), background-color var(--snap);
+}
+
+.keycap.wide {
+  min-width: 68px;
+  font-size: 0.74rem;
+  background-color: var(--bg-tray);
+}
+
+.keycap.enter-cap {
+  background-color: var(--btn-red);
+  color: var(--ink-on-dark);
+}
+
+.keycap:hover:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow: 0 2px 0 #30243d;
+}
+
+.keycap:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 0 0 #30243d;
+}
+
+.keycap.key-exact {
+  background-color: var(--btn-green);
+  color: #fff8fc;
+}
+
+.keycap.key-present {
+  background-color: var(--btn-yellow);
+  color: #30243d;
+}
+
+.keycap.key-absent {
+  background-color: #5b486c;
+  color: #e0d2ed;
+  opacity: 0.75;
+}
+
+@keyframes tilePop {
+  0% { transform: scale(0.9); }
+  100% { transform: scale(1); }
+}
+
+@keyframes rowShake {
+  0%   { transform: translateX(-6px); }
+  25%  { transform: translateX(6px); }
+  50%  { transform: translateX(-4px); }
+  75%  { transform: translateX(4px); }
+  100% { transform: translateX(0); }
+}
+
+@media (max-width: 900px) {
+  .wordle-rig {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .keycap {
+    min-width: 28px;
+    height: 40px;
+    padding: 0 0.25rem;
+    font-size: 0.76rem;
+  }
+  .keycap.wide {
+    min-width: 50px;
+  }
+}
